@@ -17,6 +17,9 @@
           <li class="nav-item">
             <RouterLink class="nav-link" to="/map">카카오 지도</RouterLink>
           </li>
+          <li class="nav-item">
+            <RouterLink class="nav-link" to="/routes/public">루트 게시판</RouterLink>
+          </li>
         </ul>
 
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">

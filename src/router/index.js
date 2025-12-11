@@ -5,6 +5,10 @@ import SignupView from '../views/SignupView.vue';
 import MapView from '../views/MapView.vue';
 import { isLoggedIn } from '../utils/auth';
 import MyPlansView from '../views/MyPlansView.vue';
+import RouteBoardView from '../views/RouteBoardView.vue'
+import RouteDetailView from '@/views/RouteDetailView.vue'
+import MyRoutesManageView from '@/views/MyRoutesManageView.vue'
+import AttractionDetailView from '@/views/AttractionDetailView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -34,7 +38,34 @@ const router = createRouter({
       path: '/plans',
       name: 'my-plans',
       component: MyPlansView,
-      meta: { requiresAuth: true }, // 🔥 내 플랜 페이지는 로그인 필요
+      meta: { requiresAuth: true }, // 내 플랜 페이지는 로그인 필요
+    },
+
+    {
+      path: '/routes/public',
+      name: 'route-board',
+      component: RouteBoardView,
+    },
+
+    {
+    path: '/routes/:id',
+    name: 'RouteDetail',
+    component: RouteDetailView,
+    props: true,
+    },
+
+    {
+      path: '/my/routes',
+      name: 'MyRoutesManage',
+      component: MyRoutesManageView,
+      meta: { requiresAuth: true },
+    },
+
+    {
+      path: '/attractions/:id',
+      name: 'AttractionDetail',
+      component: AttractionDetailView,
+      props: true,
     },
 
   ],

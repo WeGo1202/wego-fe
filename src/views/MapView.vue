@@ -127,6 +127,20 @@
               placeholder="1"
             />
           </div>
+
+          <!-- ✅ 추가: 공개 여부 스위치 -->
+          <div class="form-check form-switch mb-2">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="routePublic"
+              v-model="newRoutePublic"
+            />
+            <label class="form-check-label small" for="routePublic">
+              이 루트를 <strong>공개</strong>하여 다른 사용자가 볼 수 있게 합니다.
+            </label>
+          </div>
+
           <div class="d-flex justify-content-end gap-2">
             <button
               class="btn btn-sm btn-secondary"
@@ -169,7 +183,15 @@
               @click="focusRoute(r)"
             >
               <div class="me-2">
-                <div class="fw-semibold small">{{ r.title }}</div>
+                <div class="fw-semibold small">
+                  {{ r.title }}
+                  <span
+                    v-if="r.isPublic"
+                    class="badge bg-primary ms-1 tiny"
+                  >
+                    공개
+                  </span>
+                </div>
                 <div class="text-muted tiny">{{ r.description }}</div>
               </div>
               <button
@@ -257,6 +279,9 @@ const newRouteDays = ref(1)
 const creatingRoute = ref(false)
 const routeFormError = ref('')
 const deletingRouteId = ref(null)
+
+// ✅ 추가: 공개 여부 상태
+const newRoutePublic = ref(true)
 
 // 🔹 주소 포맷터 (DB 필드 기준)
 const formatAddress = (p) => {
@@ -561,6 +586,8 @@ const createRoute = async () => {
       title: newRouteTitle.value.trim(),
       description: newRouteDescription.value.trim(),
       totalDays: newRouteDays.value || 1,
+      // ✅ 추가: 공개 여부 전달
+      isPublic: newRoutePublic.value,
     }
 
     const res = await api.post('/api/routes', payload)
@@ -569,13 +596,20 @@ const createRoute = async () => {
     selectedRouteId.value = res.data.id
     activeRoute.value = res.data
 
+    // 폼 초기화
     newRouteTitle.value = ''
     newRouteDescription.value = ''
     newRouteDays.value = 1
+    newRoutePublic.value = true // 기본값 다시 공개로
     showCreateRouteForm.value = false
   } catch (e) {
     console.error('[MapView] Route 생성 에러', e)
-    routeFormError.value = '루트를 생성하는 동안 오류가 발생했습니다.'
+    // 백엔드에서 에러 메시지를 내려주면 표시
+    if (e.response?.data?.message) {
+      routeFormError.value = e.response.data.message
+    } else {
+      routeFormError.value = '루트를 생성하는 동안 오류가 발생했습니다.'
+    }
   } finally {
     creatingRoute.value = false
   }
