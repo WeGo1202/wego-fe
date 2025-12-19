@@ -74,7 +74,7 @@
                   type="button"
                   class="btn btn-sm btn-outline-danger d-flex align-items-center"
                   @click.stop="toggleLike(route)"
-                  :disabled="likeLoadingId === route.id"
+                  :disabled="likeLoadingId === route.id || route.isGuest"
                 >
                   <span class="me-1">
                     <span v-if="route.liked">♥</span>

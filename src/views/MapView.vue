@@ -535,6 +535,7 @@ const addToPlan = async (place) => {
     const lng = place.longitude
 
     const payload = {
+      attractionId : place.id,
       title: name,
       description: address,
       thumbnail: place.imageUrl ?? null,

@@ -20,7 +20,7 @@
           type="button"
           class="btn btn-sm btn-outline-danger d-flex align-items-center mb-2 ms-auto"
           @click="toggleLike"
-          :disabled="likeLoading"
+          :disabled="likeLoading || route.isGuest"
         >
           <span class="me-1">
             <span v-if="route.liked">♥</span>
@@ -65,7 +65,7 @@
               <ul class="list-group list-group-flush">
                 <li
                   v-for="plan in day.plans"
-                  :key="plan.planId"
+                  :key="plan.orderIndex"
                   class="list-group-item d-flex justify-content-between align-items-start"
                 >
                   <div>
@@ -77,7 +77,7 @@
                       {{ plan.title }}
                     </div>
                     <div class="small text-muted">
-                      {{ plan.addr1 }}
+                      {{ plan.address }}
                     </div>
                   </div>
                   <span class="badge bg-light text-muted border">
@@ -129,7 +129,7 @@
             </div>
 
             <!-- 댓글 작성 -->
-            <form @submit.prevent="submitComment">
+            <form v-if="!route.isGuest" @submit.prevent="submitComment">
               <div class="mb-2">
                 <textarea
                   v-model="newComment"
@@ -216,7 +216,7 @@ const fetchRouteDetail = async () => {
 const fetchComments = async () => {
   commentsLoading.value = true
   try {
-    const res = await api.get(`/api/routes/${routeId}/comments`)
+    const res = await api.get(`/api/routes/public/${routeId}/comments`)
     comments.value = res.data || []
   } catch (e) {
     console.error(e)
@@ -245,7 +245,7 @@ const submitComment = async () => {
   if (!newComment.value.trim()) return
   commentSubmitting.value = true
   try {
-    const res = await api.post(`/api/routes/${routeId}/comments`, {
+    const res = await api.post(`/api/routes/public/${routeId}/comments`, {
       content: newComment.value.trim(),
     })
     // 바로 목록에 추가
