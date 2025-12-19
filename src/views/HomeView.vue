@@ -8,7 +8,7 @@
         <p class="lead">여행 경로, 추천, 공공화장실, 메뉴추천은 나만의 맞춤 계획을 세우세요!!!</p>
         <div class="mt-4">
           <!-- 경로탐색 시작 -->
-          <RouterLink class="btn btn-warning btn-lg me-2" to="/path"> 경로탐색 시작 </RouterLink>
+          <RouterLink class="btn btn-warning btn-lg me-2" to="/ai"> 경로추천 받기 </RouterLink>
           <!-- 관광/숙박 지도: Vue의 /map 으로 이동 -->
           <RouterLink class="btn btn-outline-light btn-lg" to="/map"> 관광/숙박 지도 </RouterLink>
         </div>
