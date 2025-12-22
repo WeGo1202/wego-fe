@@ -678,67 +678,202 @@ watch(
 <style scoped>
 .wrap {
   display: grid;
-  grid-template-columns: 340px 260px 1fr; /* 검색 / 루트 / 지도 */
-  gap: 16px;
+  grid-template-columns: 360px 300px 1fr;
+  gap: 1.5rem;
   height: calc(100vh - 80px);
-  padding: 16px;
+  padding: 1.5rem;
+  background: var(--gray-50);
 }
 
 #map {
   width: 100%;
   height: 100%;
-  border-radius: 12px;
-  background: #fff;
-}
-
-.panel {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-  display: flex;
-  flex-direction: column;
+  border-radius: var(--radius-xl);
+  background: white;
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
 
+.panel {
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--gray-200);
+  transition: all var(--transition-base);
+}
+
+.panel:hover {
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
 .panel-header {
-  padding: 14px 16px;
-  border-bottom: 1px solid #eee;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 2px solid var(--gray-100);
+  background: var(--gradient-warm);
+  transition: all var(--transition-base);
+}
+
+.panel:hover .panel-header {
+  background: var(--gradient-primary);
+  color: white;
+}
+
+.panel-header h5 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 0.25rem;
+}
+
+.panel-header p {
+  font-size: 0.8125rem;
+  color: var(--gray-600);
+  margin-bottom: 0;
 }
 
 .panel-body {
-  padding: 12px 16px;
-  overflow: auto;
+  padding: 1rem 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.place-list {
+  margin: 0;
+  padding: 0;
 }
 
 .place-item {
   cursor: pointer;
+  padding: 1rem;
+  border-bottom: 1px solid var(--gray-100);
+  transition: all 0.2s ease;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.5rem;
 }
+
 .place-item:hover {
-  background: #f7f9ff;
+  background: var(--gradient-warm);
+  transform: translateX(8px) scale(1.02);
+  box-shadow: var(--shadow-md);
+  border-left: 4px solid var(--primary);
+}
+
+.place-item:last-child {
+  border-bottom: none;
 }
 
 .route-panel {
+  background: linear-gradient(135deg, #fef3ff 0%, #ffffff 100%);
 }
 
 .route-item {
   cursor: pointer;
+  padding: 1rem;
+  border-bottom: 1px solid var(--gray-100);
+  transition: all 0.2s ease;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.5rem;
 }
+
 .route-item:hover {
-  background: #f3f6ff;
+  background: var(--gradient-cool);
+  transform: translateX(8px) scale(1.02);
+  box-shadow: var(--shadow-md);
+  border-left: 4px solid var(--secondary);
 }
+
 .route-item.active {
-  background: #e4ecff;
+  background: var(--gradient-primary);
+  color: white;
+  border-left: 4px solid var(--secondary);
+  box-shadow: var(--shadow-md);
+  transform: translateX(4px);
+}
+
+.form-select,
+.form-control {
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gray-200);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  transition: all 0.2s ease;
+}
+
+.form-select:focus,
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  border-radius: var(--radius-md);
 }
 
 .small {
-  font-size: 12px;
+  font-size: 0.8125rem;
 }
+
 .tiny {
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .btn-xs {
-  padding: 2px 6px;
-  font-size: 11px;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.badge {
+  font-size: 0.6875rem;
+  padding: 0.25rem 0.5rem;
+}
+
+@media (max-width: 1400px) {
+  .wrap {
+    grid-template-columns: 320px 280px 1fr;
+  }
+}
+
+@media (max-width: 1200px) {
+  .wrap {
+    grid-template-columns: 300px 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  
+  .route-panel {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  
+  #map {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .panel {
+    max-height: 300px;
+  }
+  
+  #map {
+    grid-column: 1;
+    grid-row: 3;
+    min-height: 400px;
+  }
 }
 </style>

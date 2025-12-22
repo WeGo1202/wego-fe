@@ -90,10 +90,10 @@
       class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-flex justify-content-center align-items-center"
       style="z-index: 1050;"
     >
-      <div class="card shadow" style="max-width: 520px; width: 100%;">
+      <div class="modal-card">
         <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <h5 class="mb-0">루트 수정</h5>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0 fw-bold">루트 수정</h5>
             <button
               type="button"
               class="btn-close"
@@ -165,6 +165,141 @@
 
   </div>
 </template>
+
+<style scoped>
+.container {
+  max-width: 1400px;
+  padding: 2rem 1.5rem;
+}
+
+h4 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 0.5rem;
+}
+
+.table {
+  background: white;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.table thead {
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+}
+
+.table thead th {
+  font-weight: 700;
+  color: var(--gray-900);
+  padding: 1rem;
+  border-bottom: 2px solid var(--gray-200);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.table tbody td {
+  padding: 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.table tbody tr:hover {
+  background: var(--gradient-warm);
+  transform: scale(1.02);
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--primary);
+}
+
+.btn-group-sm .btn {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+  margin: 0 0.125rem;
+  font-weight: 500;
+}
+
+.btn-outline-secondary:hover {
+  background: var(--gradient-primary);
+  color: white;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline-warning:hover {
+  background: var(--gradient-secondary);
+  color: var(--gray-900);
+  border-color: var(--secondary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline-danger:hover {
+  background: var(--danger);
+  color: white;
+  border-color: var(--danger);
+}
+
+.position-fixed {
+  backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: 1rem;
+  border-top: 4px solid var(--primary);
+  transition: all var(--transition-base);
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.modal-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.modal-card .card-body {
+  padding: 2rem;
+}
+
+.modal-card h5 {
+  font-size: 1.5rem;
+  color: var(--gray-900);
+}
+
+.form-control,
+.form-select {
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gray-200);
+  padding: 0.625rem 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.badge {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+}
+</style>
 
 <script setup>
 import { ref, onMounted } from 'vue'

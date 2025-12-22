@@ -31,6 +31,71 @@
   </div>
 </template>
 
+<style scoped>
+.container {
+  max-width: 1000px;
+  padding: 2rem 1.5rem;
+}
+
+h4 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 0.75rem;
+}
+
+.card {
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  background: white;
+  transition: all var(--transition-base);
+  border-top: 4px solid var(--primary);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-body {
+  padding: 2rem;
+}
+
+.img-fluid {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: cover;
+  transition: all var(--transition-slow);
+}
+
+.card:hover .img-fluid {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+.text-muted {
+  color: var(--gray-600);
+  font-size: 0.9375rem;
+}
+
+p {
+  color: var(--gray-700);
+  line-height: 1.8;
+  margin-bottom: 0.75rem;
+}
+
+.alert {
+  border-radius: var(--radius-md);
+  border: none;
+  padding: 1.5rem;
+}
+</style>
+
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'

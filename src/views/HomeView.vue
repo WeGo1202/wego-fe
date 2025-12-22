@@ -98,29 +98,29 @@
           <div class="col-lg-6">
             <div class="row g-3">
               <div class="col-6">
-                <div class="p-3 bg-white rounded-3 border text-center">
-                  <div class="feature-icon mb-2">🗺️</div>
+                <div class="feature-box">
+                  <div class="feature-icon">🗺️</div>
                   <div class="fw-semibold">지도 기반 탐색</div>
                   <div class="text-muted small">관광/숙박/음식 정보를 한눈에</div>
                 </div>
               </div>
               <div class="col-6">
-                <div class="p-3 bg-white rounded-3 border text-center">
-                  <div class="feature-icon mb-2">🧭</div>
+                <div class="feature-box">
+                  <div class="feature-icon">🧭</div>
                   <div class="fw-semibold">경로 최적화</div>
                   <div class="text-muted small">선택만 하면 자동으로 코스 생성</div>
                 </div>
               </div>
               <div class="col-6">
-                <div class="p-3 bg-white rounded-3 border text-center">
-                  <div class="feature-icon mb-2">🚻</div>
+                <div class="feature-box">
+                  <div class="feature-icon">🚻</div>
                   <div class="fw-semibold">공공화장실</div>
                   <div class="text-muted small">주변 편의시설 위치 제공</div>
                 </div>
               </div>
               <div class="col-6">
-                <div class="p-3 bg-white rounded-3 border text-center">
-                  <div class="feature-icon mb-2">🍜</div>
+                <div class="feature-box">
+                  <div class="feature-icon">🍜</div>
                   <div class="fw-semibold">메뉴 추천</div>
                   <div class="text-muted small">취향 기반 맛집·메뉴 제안</div>
                 </div>
@@ -157,26 +157,187 @@ const onQuickSearch = () => {
 
 <style scoped>
 .hero-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--gradient-mix);
   color: white;
-  padding: 80px 0;
+  padding: 100px 0 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  opacity: 0.3;
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-section h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.hero-section .lead {
+  font-size: 1.25rem;
+  opacity: 0.95;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.hero-section .btn {
+  padding: 0.875rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+main {
+  background: var(--gray-50);
+  padding: 4rem 0;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--gray-900);
+}
+
+.course-card {
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: 100%;
+  background: white;
+}
+
+.course-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: var(--shadow-hover);
+  border: 2px solid var(--secondary-light);
+}
+
+.course-card .card-img-top {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.course-card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+.course-card .card-body {
+  padding: 1.5rem;
+}
+
+.course-card .card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--gray-900);
+}
+
+.course-card .card-text {
+  color: var(--gray-600);
+  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+}
+
+.quick-search {
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 2rem;
+  height: 100%;
+}
+
+.quick-search h5 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 1rem;
+}
+
+.quick-search .form-control,
+.quick-search .form-select {
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gray-200);
+  padding: 0.75rem 1rem;
+  transition: all 0.2s ease;
+}
+
+.quick-search .form-control:focus,
+.quick-search .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.feature-box {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  border: 2px solid var(--gray-200);
+  transition: all 0.3s ease;
+  height: 100%;
   text-align: center;
 }
-.quick-search {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-  padding: 16px;
+
+.feature-box:hover {
+  border-color: var(--primary);
+  background: var(--gradient-warm);
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: var(--shadow-lg);
 }
-.course-card {
-  border: 0;
-  border-radius: 16px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+.feature-box:hover .feature-icon {
+  animation: pulse 1s ease-in-out infinite;
+  transform: scale(1.2);
 }
-.feature-icon {
-  font-size: 28px;
+
+.feature-box .fw-semibold {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 0.5rem;
 }
-.section-title {
-  font-weight: bold;
+
+.feature-box .text-muted {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 60px 0 50px;
+  }
+  
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-section .lead {
+    font-size: 1rem;
+  }
 }
 </style>
