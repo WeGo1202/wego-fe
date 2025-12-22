@@ -223,7 +223,7 @@ h3 {
 }
 
 .list-group-item:hover {
-  background: var(--gradient-warm);
+  background: var(--gradient-subtle);
   transform: translateX(8px);
   border-left: 4px solid var(--primary);
   padding-left: calc(1rem - 4px);

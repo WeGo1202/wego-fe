@@ -1,51 +1,66 @@
-/* 전역 스타일 - 트리플 스타일 디자인 시스템 (초록/노란색 테마) */
+/* 전역 스타일 - 보라색 디자인 시스템 (Two Column Layout) */
 
 :root {
-  /* 초록/노란색 색상 팔레트 */
-  --primary: #4CAF50; /* 메인 초록색 */
-  --primary-dark: #388E3C; /* 진한 초록색 */
-  --primary-light: #81C784; /* 밝은 초록색 */
-  --primary-lighter: #C8E6C9; /* 매우 밝은 초록색 */
+  /* 보라색 색상 팔레트 */
+  --purple-900: #4c1d95;
+  --purple-800: #5b21b6;
+  --purple-700: #6d28d9;
+  --purple-600: #7c3aed;
+  --purple-500: #8b5cf6;
+  --purple-400: #a78bfa;
+  --purple-300: #c4b5fd;
+  --purple-200: #ddd6fe;
+  --purple-100: #ede9fe;
+  --purple-50: #f5f3ff;
   
-  --secondary: #FFEB3B; /* 메인 노란색 */
-  --secondary-dark: #FBC02D; /* 진한 노란색 */
-  --secondary-light: #FFF176; /* 밝은 노란색 */
-  --secondary-lighter: #FFF9C4; /* 매우 밝은 노란색 */
+  /* 메인 색상 */
+  --primary: #7c3aed;
+  --primary-dark: #6d28d9;
+  --primary-light: #8b5cf6;
+  --primary-lighter: #a78bfa;
+  --primary-lightest: #c4b5fd;
   
-  --accent: #8BC34A; /* 라임 그린 */
-  --accent-light: #AED581;
+  --secondary: #a78bfa;
+  --secondary-dark: #8b5cf6;
+  --secondary-light: #c4b5fd;
+  --secondary-lighter: #ddd6fe;
   
-  --success: #4CAF50;
-  --danger: #F44336;
-  --warning: #FFC107;
-  --info: #2196F3;
+  --accent: #9333ea;
+  --accent-light: #a855f7;
   
-  /* 그레이스케일 */
-  --gray-50: #FAFAFA;
-  --gray-100: #F5F5F5;
-  --gray-200: #EEEEEE;
-  --gray-300: #E0E0E0;
-  --gray-400: #BDBDBD;
-  --gray-500: #9E9E9E;
-  --gray-600: #757575;
-  --gray-700: #616161;
-  --gray-800: #424242;
-  --gray-900: #212121;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #3b82f6;
   
-  /* 그라데이션 */
-  --gradient-primary: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
-  --gradient-secondary: linear-gradient(135deg, #FFEB3B 0%, #FFF176 100%);
-  --gradient-mix: linear-gradient(135deg, #4CAF50 0%, #FFEB3B 100%);
-  --gradient-warm: linear-gradient(135deg, #C8E6C9 0%, #FFF9C4 100%);
-  --gradient-cool: linear-gradient(135deg, #A5D6A7 0%, #FFF59D 100%);
+  /* 그레이스케일 (보라색 톤) */
+  --gray-50: #faf5ff;
+  --gray-100: #f3e8ff;
+  --gray-200: #e9d5ff;
+  --gray-300: #d8b4fe;
+  --gray-400: #c084fc;
+  --gray-500: #a855f7;
+  --gray-600: #9333ea;
+  --gray-700: #7e22ce;
+  --gray-800: #6b21a8;
+  --gray-900: #581c87;
   
-  /* 그림자 */
-  --shadow-sm: 0 1px 2px 0 rgba(76, 175, 80, 0.1);
-  --shadow: 0 2px 4px 0 rgba(76, 175, 80, 0.1), 0 1px 2px 0 rgba(76, 175, 80, 0.06);
-  --shadow-md: 0 4px 8px 0 rgba(76, 175, 80, 0.12), 0 2px 4px 0 rgba(76, 175, 80, 0.08);
-  --shadow-lg: 0 10px 20px 0 rgba(76, 175, 80, 0.15), 0 4px 8px 0 rgba(76, 175, 80, 0.1);
-  --shadow-xl: 0 20px 40px 0 rgba(76, 175, 80, 0.2), 0 10px 20px 0 rgba(76, 175, 80, 0.15);
-  --shadow-hover: 0 8px 16px 0 rgba(76, 175, 80, 0.2), 0 4px 8px 0 rgba(255, 235, 59, 0.15);
+  /* 그라데이션 (보라색) */
+  --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+  --gradient-secondary: linear-gradient(135deg, #a78bfa 0%, #c4b5fd 100%);
+  --gradient-dark: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+  --gradient-light: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  --gradient-subtle: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+  --gradient-mid: linear-gradient(135deg, #9333ea 0%, #a855f7 100%);
+  
+  /* 그림자 (보라색 톤) */
+  --shadow-sm: 0 1px 2px 0 rgba(124, 58, 237, 0.1);
+  --shadow: 0 2px 4px 0 rgba(124, 58, 237, 0.15), 0 1px 2px 0 rgba(124, 58, 237, 0.1);
+  --shadow-md: 0 4px 8px 0 rgba(124, 58, 237, 0.2), 0 2px 4px 0 rgba(124, 58, 237, 0.15);
+  --shadow-lg: 0 10px 20px 0 rgba(124, 58, 237, 0.25), 0 4px 8px 0 rgba(124, 58, 237, 0.2);
+  --shadow-xl: 0 20px 40px 0 rgba(124, 58, 237, 0.3), 0 10px 20px 0 rgba(124, 58, 237, 0.25);
+  --shadow-hover: 0 12px 24px 0 rgba(124, 58, 237, 0.35), 0 6px 12px 0 rgba(124, 58, 237, 0.3);
+  --shadow-inset: inset 0 2px 4px 0 rgba(124, 58, 237, 0.1);
   
   /* 둥근 모서리 */
   --radius-sm: 0.5rem;
@@ -56,9 +71,10 @@
   --radius-full: 9999px;
   
   /* 애니메이션 */
-  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   
   /* 간격 */
   --spacing-xs: 0.25rem;
@@ -67,6 +83,10 @@
   --spacing-md: 1.5rem;
   --spacing-lg: 2rem;
   --spacing-xl: 3rem;
+  
+  /* 레이아웃 */
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 80px;
 }
 
 * {
@@ -83,6 +103,16 @@ body {
   background-color: var(--gray-50);
   color: var(--gray-900);
   line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* 커서 효과 */
+* {
+  cursor: default;
+}
+
+a, button, .btn, .nav-link, .dropdown-item {
+  cursor: pointer;
 }
 
 /* 타이포그래피 */
@@ -91,6 +121,7 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.2;
   margin-top: 0;
   color: var(--gray-900);
+  letter-spacing: -0.02em;
 }
 
 /* 링크 */
@@ -98,20 +129,35 @@ a {
   color: var(--primary);
   text-decoration: none;
   transition: all var(--transition-fast);
+  position: relative;
 }
 
 a:hover {
   color: var(--primary-dark);
-  transform: translateY(-1px);
 }
 
-/* 버튼 개선 - 트리플 스타일 */
+a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width var(--transition-base);
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* 버튼 개선 - 보라색 스타일 */
 .btn {
   border-radius: var(--radius-md);
   font-weight: 600;
   padding: 0.75rem 1.5rem;
   transition: all var(--transition-base);
-  border: none;
+  border: 2px solid var(--primary);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -119,6 +165,12 @@ a:hover {
   gap: 0.5rem;
   position: relative;
   overflow: hidden;
+  background: var(--white);
+  color: var(--primary);
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  z-index: 1;
 }
 
 .btn::before {
@@ -129,9 +181,11 @@ a:hover {
   width: 0;
   height: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--primary);
   transform: translate(-50%, -50%);
   transition: width 0.6s, height 0.6s;
+  z-index: -1;
+  opacity: 0.2;
 }
 
 .btn:hover::before {
@@ -139,16 +193,34 @@ a:hover {
   height: 300px;
 }
 
+.btn > *,
+.btn span {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+}
+
 .btn-primary {
   background: var(--gradient-primary);
   color: white;
+  border-color: var(--primary);
   box-shadow: var(--shadow-md);
+}
+
+.btn-primary::before {
+  background: rgba(255, 255, 255, 0.3);
+  opacity: 0.5;
 }
 
 .btn-primary:hover {
   background: var(--primary-dark);
+  color: white;
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:hover::before {
+  opacity: 0.3;
 }
 
 .btn-outline-primary {
@@ -167,6 +239,7 @@ a:hover {
 .btn-warning {
   background: var(--gradient-secondary);
   color: var(--gray-900);
+  border-color: var(--secondary);
   box-shadow: var(--shadow-md);
 }
 
@@ -178,25 +251,25 @@ a:hover {
 }
 
 .btn-outline-light {
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  color: white;
+  border: 2px solid var(--white);
+  color: var(--white);
   background: transparent;
 }
 
 .btn-outline-light:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: white;
+  background: var(--white);
+  color: var(--primary);
   transform: translateY(-2px);
   backdrop-filter: blur(10px);
 }
 
-/* 카드 개선 - 트리플 스타일 hover 애니메이션 */
+/* 카드 개선 - 보라색 스타일 hover 애니메이션 */
 .card {
-  border: none;
+  border: 1px solid var(--purple-200);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
   transition: all var(--transition-base);
-  background: white;
+  background: var(--white);
   overflow: hidden;
   position: relative;
 }
@@ -207,7 +280,7 @@ a:hover {
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
+  height: 3px;
   background: var(--gradient-primary);
   transform: scaleX(0);
   transform-origin: left;
@@ -215,8 +288,9 @@ a:hover {
 }
 
 .card:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-8px) rotateX(2deg);
   box-shadow: var(--shadow-hover);
+  border-color: var(--primary-light);
 }
 
 .card:hover::before {
@@ -226,40 +300,48 @@ a:hover {
 .card-img-top {
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   transition: transform var(--transition-slow);
+  filter: brightness(0.95);
 }
 
 .card:hover .card-img-top {
   transform: scale(1.1);
+  filter: brightness(1.05);
 }
 
 /* 폼 요소 개선 */
 .form-control,
 .form-select {
   border-radius: var(--radius-md);
-  border: 2px solid var(--gray-300);
+  border: 2px solid var(--purple-200);
   padding: 0.75rem 1rem;
   transition: all var(--transition-fast);
   font-size: 0.9375rem;
+  background: var(--white);
+  color: var(--gray-900);
 }
 
 .form-control:focus,
 .form-select:focus {
   border-color: var(--primary);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
   transform: translateY(-1px);
+  background: var(--white);
 }
 
 .form-label {
   font-weight: 600;
   color: var(--gray-700);
   margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
 }
 
 /* 알림 */
 .alert {
   border-radius: var(--radius-md);
-  border: none;
+  border: 2px solid;
   padding: 1rem 1.25rem;
   transition: all var(--transition-fast);
 }
@@ -269,15 +351,15 @@ a:hover {
 }
 
 .alert-danger {
-  background-color: #FFEBEE;
-  color: #C62828;
-  border-left: 4px solid var(--danger);
+  background-color: var(--purple-50);
+  color: var(--gray-900);
+  border-color: var(--purple-400);
 }
 
 .alert-success {
-  background-color: #E8F5E9;
-  color: #2E7D32;
-  border-left: 4px solid var(--success);
+  background-color: var(--purple-50);
+  color: var(--gray-900);
+  border-color: var(--primary);
 }
 
 /* 배지 */
@@ -287,29 +369,36 @@ a:hover {
   font-weight: 600;
   font-size: 0.75rem;
   transition: all var(--transition-fast);
+  background: var(--gradient-primary);
+  color: white;
 }
 
 .badge:hover {
   transform: scale(1.1);
+  background: var(--primary-dark);
 }
 
 .bg-primary {
   background: var(--gradient-primary) !important;
+  color: white !important;
 }
 
 .bg-success {
-  background: var(--success) !important;
+  background: var(--primary) !important;
+  color: white !important;
 }
 
 .bg-secondary {
-  background: var(--gray-500) !important;
+  background: var(--secondary) !important;
+  color: white !important;
 }
 
 /* 네비게이션 */
 .navbar {
   box-shadow: var(--shadow-md);
   padding: 1rem 0;
-  background: white !important;
+  background: var(--white) !important;
+  border-bottom: 1px solid var(--purple-200);
 }
 
 .navbar-brand {
@@ -330,6 +419,9 @@ a:hover {
   padding: 0.5rem 1rem !important;
   border-radius: var(--radius-md);
   position: relative;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
 }
 
 .nav-link::after {
@@ -339,14 +431,14 @@ a:hover {
   left: 50%;
   width: 0;
   height: 2px;
-  background: var(--gradient-primary);
+  background: var(--primary);
   transform: translateX(-50%);
   transition: width var(--transition-base);
 }
 
 .nav-link:hover {
   color: var(--primary) !important;
-  background-color: var(--primary-lighter);
+  background-color: var(--purple-50);
 }
 
 .nav-link:hover::after {
@@ -359,6 +451,7 @@ a:hover {
   height: 1rem;
   border-width: 0.15em;
   border-color: var(--primary);
+  border-right-color: transparent;
 }
 
 /* 유틸리티 */
@@ -367,51 +460,64 @@ a:hover {
 }
 
 .bg-light {
-  background-color: var(--gray-100) !important;
+  background-color: var(--purple-50) !important;
 }
 
 /* 리스트 아이템 hover 효과 */
 .list-group-item {
   transition: all var(--transition-fast);
   border-left: 3px solid transparent;
+  border-color: var(--purple-200);
 }
 
 .list-group-item:hover {
-  background-color: var(--primary-lighter);
+  background-color: var(--purple-50);
   border-left-color: var(--primary);
   transform: translateX(4px);
   padding-left: calc(1rem + 4px);
 }
 
 /* 테이블 행 hover 효과 */
+.table {
+  border-color: var(--purple-200);
+}
+
+.table thead {
+  background: var(--gradient-primary);
+  color: white;
+}
+
 .table tbody tr {
   transition: all var(--transition-fast);
+  border-color: var(--purple-200);
 }
 
 .table tbody tr:hover {
-  background-color: var(--primary-lighter);
+  background-color: var(--purple-50);
   transform: scale(1.01);
   box-shadow: var(--shadow-sm);
 }
 
 /* 드롭다운 메뉴 */
 .dropdown-menu {
-  border: none;
+  border: 1px solid var(--purple-200);
   box-shadow: var(--shadow-lg);
   border-radius: var(--radius-md);
   padding: 0.5rem;
   margin-top: 0.5rem;
+  background: var(--white);
 }
 
 .dropdown-item {
   transition: all var(--transition-fast);
   border-radius: var(--radius-sm);
   padding: 0.625rem 1rem;
+  color: var(--gray-700);
 }
 
 .dropdown-item:hover {
-  background-color: var(--primary-lighter);
-  color: var(--primary-dark);
+  background-color: var(--purple-50);
+  color: var(--primary);
   transform: translateX(4px);
 }
 
@@ -419,17 +525,21 @@ a:hover {
 .page-link {
   transition: all var(--transition-fast);
   border-radius: var(--radius-sm);
+  border-color: var(--purple-300);
+  color: var(--gray-700);
 }
 
 .page-link:hover {
   background-color: var(--primary);
   color: white;
+  border-color: var(--primary);
   transform: translateY(-2px);
 }
 
 .page-item.active .page-link {
   background: var(--gradient-primary);
   border-color: var(--primary);
+  color: white;
 }
 
 /* 반응형 개선 */
@@ -451,7 +561,7 @@ a:hover {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--gray-100);
+  background: var(--purple-50);
   border-radius: var(--radius-full);
 }
 
@@ -477,12 +587,25 @@ a:hover {
   }
 }
 
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes pulse {
   0%, 100% {
     transform: scale(1);
+    opacity: 1;
   }
   50% {
     transform: scale(1.05);
+    opacity: 0.8;
   }
 }
 
@@ -495,14 +618,104 @@ a:hover {
   }
 }
 
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* 로딩 애니메이션 */
 .loading-shimmer {
   animation: shimmer 2s infinite linear;
   background: linear-gradient(
     to right,
-    var(--gray-200) 0%,
-    var(--primary-lighter) 50%,
-    var(--gray-200) 100%
+    var(--purple-100) 0%,
+    var(--purple-50) 50%,
+    var(--purple-100) 100%
   );
   background-size: 1000px 100%;
+}
+
+/* 인터랙티브 요소 */
+.interactive-element {
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.interactive-element:hover {
+  transform: translateY(-2px);
+}
+
+/* 마우스 추적 효과를 위한 클래스 */
+.mouse-follow {
+  position: relative;
+  overflow: hidden;
+}
+
+.mouse-follow::before {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.mouse-follow:hover::before {
+  opacity: 1;
+}
+
+/* 스크롤 애니메이션 */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3D 효과 */
+.perspective-3d {
+  perspective: 1000px;
+}
+
+.transform-3d {
+  transform-style: preserve-3d;
+  transition: transform var(--transition-base);
+}
+
+.transform-3d:hover {
+  transform: rotateY(5deg) rotateX(-5deg);
 }

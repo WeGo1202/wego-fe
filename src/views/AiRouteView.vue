@@ -333,7 +333,7 @@ const goToDetail = () => {
 }
 
 .ai-hero {
-  background: var(--gradient-mix);
+  background: var(--gradient-primary);
   color: white;
   padding: 4rem 0 3rem;
   text-align: left;
@@ -443,7 +443,7 @@ main {
   box-shadow: var(--shadow-xl);
   background: white;
   transition: all var(--transition-base);
-  border-top: 4px solid var(--secondary);
+  border-top: 4px solid var(--primary-light);
 }
 
 .route-preview-card:hover {

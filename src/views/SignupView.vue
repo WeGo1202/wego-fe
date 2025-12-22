@@ -144,7 +144,7 @@ const onSubmit = async () => {
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background: var(--gradient-mix);
+  background: var(--gradient-primary);
   position: relative;
   overflow: hidden;
 }
@@ -182,7 +182,7 @@ const onSubmit = async () => {
   max-height: 90vh;
   overflow-y: auto;
   transition: all var(--transition-base);
-  border-top: 4px solid var(--secondary);
+  border-top: 4px solid var(--primary);
 }
 
 .auth-card:hover {

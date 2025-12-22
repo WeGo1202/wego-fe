@@ -99,7 +99,7 @@ const onSubmit = async () => {
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background: var(--gradient-mix);
+  background: var(--gradient-primary);
   position: relative;
   overflow: hidden;
 }

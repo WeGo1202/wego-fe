@@ -157,7 +157,7 @@ const onQuickSearch = () => {
 
 <style scoped>
 .hero-section {
-  background: var(--gradient-mix);
+  background: var(--gradient-primary);
   color: white;
   padding: 100px 0 80px;
   text-align: center;
@@ -204,7 +204,7 @@ const onQuickSearch = () => {
 }
 
 main {
-  background: var(--gray-50);
+  background: var(--white);
   padding: 4rem 0;
 }
 
@@ -228,7 +228,7 @@ main {
 .course-card:hover {
   transform: translateY(-12px) scale(1.03);
   box-shadow: var(--shadow-hover);
-  border: 2px solid var(--secondary-light);
+  border: 2px solid var(--primary-light);
 }
 
 .course-card .card-img-top {
@@ -305,7 +305,7 @@ main {
 
 .feature-box:hover {
   border-color: var(--primary);
-  background: var(--gradient-warm);
+  background: var(--gradient-subtle);
   transform: translateY(-6px) scale(1.05);
   box-shadow: var(--shadow-lg);
 }

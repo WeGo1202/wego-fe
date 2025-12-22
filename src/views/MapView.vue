@@ -713,8 +713,8 @@ watch(
 
 .panel-header {
   padding: 1.25rem 1.5rem;
-  border-bottom: 2px solid var(--gray-100);
-  background: var(--gradient-warm);
+  border-bottom: 2px solid var(--purple-200);
+  background: var(--gradient-subtle);
   transition: all var(--transition-base);
 }
 
@@ -757,7 +757,7 @@ watch(
 }
 
 .place-item:hover {
-  background: var(--gradient-warm);
+  background: var(--gradient-subtle);
   transform: translateX(8px) scale(1.02);
   box-shadow: var(--shadow-md);
   border-left: 4px solid var(--primary);
@@ -781,16 +781,16 @@ watch(
 }
 
 .route-item:hover {
-  background: var(--gradient-cool);
+  background: var(--purple-50);
   transform: translateX(8px) scale(1.02);
   box-shadow: var(--shadow-md);
-  border-left: 4px solid var(--secondary);
+  border-left: 4px solid var(--primary-light);
 }
 
 .route-item.active {
   background: var(--gradient-primary);
   color: white;
-  border-left: 4px solid var(--secondary);
+  border-left: 4px solid var(--white);
   box-shadow: var(--shadow-md);
   transform: translateX(4px);
 }

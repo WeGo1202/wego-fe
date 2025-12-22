@@ -207,7 +207,7 @@ h4 {
 }
 
 .table tbody tr:hover {
-  background: var(--gradient-warm);
+  background: var(--gradient-subtle);
   transform: scale(1.02);
   box-shadow: var(--shadow-sm);
   border-left: 4px solid var(--primary);
@@ -230,9 +230,9 @@ h4 {
 }
 
 .btn-outline-warning:hover {
-  background: var(--gradient-secondary);
-  color: var(--gray-900);
-  border-color: var(--secondary);
+  background: var(--primary-light);
+  color: var(--white);
+  border-color: var(--primary-light);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
