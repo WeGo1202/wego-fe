@@ -3,9 +3,9 @@
     <!-- Hero Section -->
     <section class="hero-section">
       <div class="container">
-        <h1 class="display-4 fw-bold mb-3">나만의 여행계획!!!</h1>
+        <h1 class="display-4 fw-bold mb-3"><strong>여기 가봐</strong></h1>
         <div style="width: 60px; height: 4px; background: #ffc107; margin: 0 auto 20px"></div>
-        <p class="lead">여행 경로, 추천, 공공화장실, 메뉴추천은 나만의 맞춤 계획을 세우세요!!!</p>
+        <p class="lead">여행 경로, 공공화장실, 메뉴추천 등을 통해 내 맞춤 계획 세우기 👍🏻</p>
         <div class="mt-4">
           <!-- 경로탐색 시작 -->
           <RouterLink class="btn btn-warning btn-lg me-2" to="/ai"> 경로추천 받기 </RouterLink>
@@ -29,7 +29,9 @@
               <img
                 src="https://picsum.photos/seed/course1/800/500"
                 class="card-img-top"
-                alt="course1"
+                alt="서울 도심 속 힐링"
+                loading="lazy"
+                @error="$event.target.style.display='none'"
               />
               <div class="card-body">
                 <h5 class="card-title fw-bold">서울 도심 속 힐링</h5>
@@ -43,7 +45,9 @@
               <img
                 src="https://picsum.photos/seed/course2/800/500"
                 class="card-img-top"
-                alt="course2"
+                alt="부산 바다 ONE DAY"
+                loading="lazy"
+                @error="$event.target.style.display='none'"
               />
               <div class="card-body">
                 <h5 class="card-title fw-bold">부산 바다 ONE DAY</h5>
@@ -57,7 +61,9 @@
               <img
                 src="https://picsum.photos/seed/course3/800/500"
                 class="card-img-top"
-                alt="course3"
+                alt="제주 감성 드라이브"
+                loading="lazy"
+                @error="$event.target.style.display='none'"
               />
               <div class="card-body">
                 <h5 class="card-title fw-bold">제주 감성 드라이브</h5>
@@ -183,9 +189,20 @@ const onQuickSearch = () => {
 
 .hero-section h1 {
   font-size: 3rem;
-  font-weight: 800;
+  font-weight: 900 !important;
   margin-bottom: 1.5rem;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.05em;
+}
+
+.hero-section h1 strong {
+  font-weight: 900 !important;
+  display: inline-block;
+  background: linear-gradient(135deg, #ffffff 0%, #f3e8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
 }
 
 .hero-section .lead {
@@ -232,13 +249,32 @@ main {
 }
 
 .course-card .card-img-top {
+  width: 100%;
   height: 220px;
   object-fit: cover;
+  object-position: center;
+  display: block;
   transition: transform 0.3s ease;
+  background: var(--purple-50);
 }
 
 .course-card:hover .card-img-top {
-  transform: scale(1.05);
+  transform: scale(1.1);
+}
+
+.course-card .card-img-top[src=""],
+.course-card .card-img-top:not([src]) {
+  background: linear-gradient(135deg, var(--purple-100) 0%, var(--purple-200) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.course-card .card-img-top[src=""]::after,
+.course-card .card-img-top:not([src])::after {
+  content: '📷';
+  font-size: 3rem;
+  opacity: 0.5;
 }
 
 .course-card .card-body {

@@ -5,7 +5,7 @@
       <div class="sidebar-header">
         <RouterLink class="sidebar-brand" to="/" @click="closeSidebarMobile">
           <span class="brand-icon">🗺️</span>
-          <span class="brand-text" v-show="!sidebarCollapsed">스마트 관광</span>
+          <span class="brand-text fw-bold" v-show="!sidebarCollapsed">여기 가봐</span>
         </RouterLink>
         <button class="sidebar-toggle" @click="toggleSidebar" aria-label="Toggle sidebar">
           <span class="toggle-icon">☰</span>
@@ -82,7 +82,7 @@
             <span>☰</span>
           </button>
           <RouterLink class="navbar-brand" to="/">
-            <span class="brand-text">스마트 관광 경로</span>
+            <span class="brand-text fw-bold">여기 가봐</span>
           </RouterLink>
         </div>
       </nav>
@@ -239,6 +239,9 @@ onUnmounted(() => {
 .brand-text {
   white-space: nowrap;
   transition: opacity var(--transition-base);
+  font-weight: 800 !important;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .sidebar-toggle {

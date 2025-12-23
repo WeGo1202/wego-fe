@@ -298,14 +298,28 @@ a:hover::after {
 }
 
 .card-img-top {
+  width: 100%;
+  height: auto;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   transition: transform var(--transition-slow);
   filter: brightness(0.95);
+  display: block;
+  object-fit: cover;
+  object-position: center;
 }
 
 .card:hover .card-img-top {
   transform: scale(1.1);
   filter: brightness(1.05);
+}
+
+.card-img-top[src=""],
+.card-img-top:not([src]) {
+  background: linear-gradient(135deg, var(--purple-100) 0%, var(--purple-200) 100%);
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* 폼 요소 개선 */
@@ -403,13 +417,19 @@ a:hover::after {
 
 .navbar-brand {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 800 !important;
   color: var(--primary) !important;
   transition: all var(--transition-fast);
+  letter-spacing: 0.05em;
 }
 
 .navbar-brand:hover {
   transform: scale(1.05);
+}
+
+.navbar-brand .brand-text {
+  font-weight: 800 !important;
+  text-shadow: 0 2px 4px rgba(124, 58, 237, 0.2);
 }
 
 .nav-link {

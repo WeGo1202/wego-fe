@@ -4,7 +4,7 @@
       <div class="auth-header">
         <div class="auth-icon">🔐</div>
         <h2 class="auth-title">로그인</h2>
-        <p class="auth-subtitle">스마트 관광 경로에 오신 것을 환영합니다</p>
+        <p class="auth-subtitle"><strong>여기 가봐</strong>에 오신 것을 환영합니다</p>
       </div>
 
       <div v-if="error" class="alert alert-danger">{{ error }}</div>
